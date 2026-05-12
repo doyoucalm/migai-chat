@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  evolution:
+    image: evoapicloud/evolution-api:latest
+    container_name: migai_evolution
+    restart: always
+    ports:
+      - "8081:8080"
+    environment:
+      - AUTHENTICATION_API_KEY=${EVOLUTION_API_KEY:-migai-dev-key}
+      - DATABASE_ENABLED=true
+      - DATABASE_PROVIDER=postgresql
+      - DATABASE_CONNECTION_URI=postgresql://postgres:postgres@migai_postgres:5432/migai_evolution
+      - CACHE_REDIS_ENABLED=true
+      - CACHE_REDIS_URI=redis://migai_redis:6379
+      - WEBHOOK_GLOBAL_URL=http://host.docker.internal:3001/webhook/wa/dev-tenant
+      - WEBHOOK_GLOBAL_ENABLED=true
+      - WEBHOOK_EVENTS_MESSAGES_UPSERT=true
+      - WEBHOOK_EVENTS_CONNECTION_UPDATE=true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      migai_postgres:
+        condition: service_healthy
+      migai_redis:
+        condition: service_healthy
+
+  migai_postgres:
+    image: pgvector/pgvector:pg15
+    container_name: migai_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: migai_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - migai_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  migai_redis:
+    image: redis:7-alpine
+    container_name: migai_redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  migai_pg_data:

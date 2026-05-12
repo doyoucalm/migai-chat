@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  waMessageId String   @unique @map("wa_message_id")
+  accountId   String   @map("account_id")
+  fromNumber  String   @map("from_number")
+  text        String
+  direction   String   // 'inbound' | 'outbound'
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([accountId, createdAt])
+  @@map("messages")
+}

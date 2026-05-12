@@ -42,11 +42,11 @@
 - [ ] Real-time updates (Socket.io)
 
 ### Tools
-- [ ] Tool Registry pattern
+- [x] Tool Registry pattern (Sprint 0)
+- [x] Cek Ongkir — Biteship rates API (Sprint 0)
+- [x] Cek Resi — Biteship tracking API (Sprint 0, butuh saldo)
 - [ ] Itungkur (quotation builder)
 - [ ] Invoice PDF generator (Puppeteer)
-- [ ] Cek Ongkir (RajaOngkir)
-- [ ] Cek Resi (RajaOngkir)
 
 ### Multi-Agent
 - [ ] Agent online/offline tracking

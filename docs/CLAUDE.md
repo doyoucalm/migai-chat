@@ -115,7 +115,7 @@ apps/api/src/
 ## External APIs Used
 
 - **Evolution API** — WA gateway (self-host)
-- **RajaOngkir** — shipping rates & tracking
+- **Biteship** — shipping rates (free) + tracking (prepaid balance) + order creation (Phase 2). Per-tenant API key. Rates API free, tracking ~Rp 200-500/call dari saldo.
 - **OpenAI** — embeddings (Phase 1 passive, Phase 3 active)
 - **MinIO** — file storage (LP assets, invoices)
 - **Meta Cloud API** — future (Phase 2)
